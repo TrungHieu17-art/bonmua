@@ -1,0 +1,143 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, rgba(40, 18, 60, 0.55), rgba(3, 2, 8, 0.92) 70%);
+  cursor: pointer;
+  transition: opacity 1.2s ease, visibility 1.2s;
+}
+.intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ── Sao lấp lánh nền ── */
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.intro-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff6df;
+  box-shadow: 0 0 6px 1px rgba(255, 246, 223, 0.8);
+  animation: starTwinkle 2.6s ease-in-out infinite;
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ── Cánh hoa rơi trôi nhẹ ── */
+.intro-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.intro-petal {
+  position: absolute;
+  top: -6%;
+  width: 9px;
+  height: 9px;
+  border-radius: 60% 10% 60% 10%;
+  background: linear-gradient(135deg, #ffd7e2, #ff9ebb);
+  opacity: 0.85;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0% { transform: translate(0, -10vh) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.85; }
+  92% { opacity: 0.7; }
+  100% { transform: translate(var(--drift), 115vh) rotate(340deg); opacity: 0; }
+}
+
+.intro-inner {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  padding: 0 16px;
+}
+
+/* ── Entrance so le cho từng phần tử ── */
+.reveal {
+  opacity: 0;
+  animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-moon {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fff8e4, #f3dfb0 55%, #d9bf86);
+  box-shadow: 0 0 40px rgba(255, 226, 170, 0.7), 0 0 120px rgba(190, 150, 255, 0.35);
+  animation: introMoonFloat 4s ease-in-out infinite, moonRise 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.intro-sub {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--blossom);
+}
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 12vw, 84px);
+  margin: 4px 0 26px;
+  background: linear-gradient(100deg, #ffd98a 20%, #fff6da 40%, #ffd98a 60%, #ffb35c 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 200, 120, 0.55));
+  animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards, titleShimmer 5s ease-in-out infinite 1s;
+}
+.intro-btn {
+  font-size: 15px;
+  color: #ffe9b3;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-soft);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.intro-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 24px rgba(255, 200, 110, 0.3);
+}
+.intro-btn.reveal {
+  animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards, introPulse 1.6s infinite alternate 1s;
+}
+.intro-btn i {
+  margin-right: 6px;
+}
+@keyframes introMoonFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes moonRise {
+  from { opacity: 0; transform: translateY(24px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes titleShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+@keyframes introPulse {
+  0% { opacity: 0.75; }
+  100% { opacity: 1; }
+}

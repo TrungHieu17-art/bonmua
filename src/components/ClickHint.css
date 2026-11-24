@@ -1,0 +1,25 @@
+.click-hint {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  color: rgba(255, 235, 205, 0.75);
+  font-size: 13px;
+  letter-spacing: 1px;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  width: 90%;
+}
+
+.click-hint.show {
+  animation: hintPulse 2s infinite alternate;
+}
+
+@keyframes hintPulse {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.95; }
+}
