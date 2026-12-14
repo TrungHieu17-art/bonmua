@@ -34,7 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/auth/register", "/auth/login", "/health", "/error").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/letters/sky").permitAll() // chưa đăng nhập vẫn mở thư được
-                        .requestMatchers("/companion/**").permitAll() // AI Chú Cuội: ai cũng nghe được (có giới hạn tần suất)
+                        .requestMatchers("/companion/**").permitAll() // AI Ông già Noel: ai cũng nghe được (có giới hạn tần suất)
                         .requestMatchers("/moderation/**").hasAnyRole("MODERATOR", "ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

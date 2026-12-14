@@ -23,7 +23,7 @@ class CompanionRateLimitApiTest extends ApiTestBase {
         postAs(null, "/companion/read-letters", "{\"purpose\":\"COMFORT\"}")
                 .andExpect(status().isTooManyRequests())
                 .andExpect(jsonPath("$.success").value(false))
-                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Chú Cuội cần nghỉ")));
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Ông già Noel cần nghỉ")));
 
         getAs(null, "/companion/options").andExpect(status().isOk());
     }

@@ -12,7 +12,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 /**
- * Chú Cuội: hiểu tâm trạng → chọn mục đích → rút vài thư ẩn danh hợp tâm trạng để đọc.
+ * Ông già Noel: hiểu tâm trạng → chọn mục đích → rút vài thư ẩn danh hợp tâm trạng để đọc.
  * Luồng hội thoại (hỏi gì, nút nào) do frontend dựng từ {@link #options()}.
  */
 @Service
@@ -32,9 +32,9 @@ public class CompanionService {
     /** Các lựa chọn của AI — menu đầu tiên luôn là "đọc vài bức thư". Cũng là danh sách mục đích cho màn soạn thư. */
     public CompanionOptions options() {
         return new CompanionOptions(
-                "Chú Cuội",
-                "Chào bạn, mình là Chú Cuội. Đêm nay trăng sáng quá, mình ngồi đây đọc thư của mọi người. Bạn cần mình giúp gì không?",
-                List.of(new CompanionOptions.MenuItem("read_letters", "Đọc vài bức thư dành cho mình")),
+                "Ông già Noel",
+                "Có ai đó muốn nói gì đó với bạn, bạn có muốn nghe không?",
+                List.of(new CompanionOptions.MenuItem("read_letters", "Mình muốn nghe")),
                 "Hôm nay bạn thế nào?",
                 Arrays.stream(LetterPurpose.values())
                         .map(p -> new CompanionOptions.MoodOption(p.name(), p.getMoodLabel())).toList(),

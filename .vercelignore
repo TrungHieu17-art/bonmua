@@ -1,0 +1,12 @@
+.env
+.env.*
+.claude/
+backend/
+scripts/
+tests/
+node_modules/
+dist/
+docker-compose.yml
+DEPLOYMENT.md
+CLAUDE.md
+agent.md

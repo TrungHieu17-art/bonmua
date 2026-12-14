@@ -17,7 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 /**
- * Giọng đọc của Chú Cuội qua Azure Speech (REST, không cần SDK). Chưa đặt AZURE_SPEECH_KEY → {@link #enabled()} = false
+ * Giọng đọc của Ông già Noel qua Azure Speech (REST, không cần SDK). Chưa đặt AZURE_SPEECH_KEY → {@link #enabled()} = false
  * và frontend tự quay về giọng đọc của trình duyệt. API key chỉ nằm ở backend.
  * Giọng/tốc độ/cao độ chỉnh bằng biến môi trường (xem application.properties).
  */
@@ -54,8 +54,8 @@ public class SpeechService {
         this.pitch = pitch;
         this.timeoutSeconds = timeoutSeconds;
         this.rateLimiter = new RateLimiter(rateLimitMax, Duration.ofMinutes(10), Clock.systemUTC());
-        if (enabled()) log.info("Chú Cuội dùng giọng Azure '{}' ({}).", voice, this.endpoint.getHost());
-        else log.info("Chú Cuội dùng giọng trình duyệt (chưa đặt AZURE_SPEECH_KEY).");
+        if (enabled()) log.info("Ông già Noel dùng giọng Azure '{}' ({}).", voice, this.endpoint.getHost());
+        else log.info("Ông già Noel dùng giọng trình duyệt (chưa đặt AZURE_SPEECH_KEY).");
     }
 
     public boolean enabled() {

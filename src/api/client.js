@@ -1,7 +1,11 @@
-// Client của backend (xem backend/). Không phụ thuộc React ngoài useSession().
 import { useSyncExternalStore } from "react";
 
-const API = (import.meta.env.VITE_API_BASE || "http://localhost:8080/api/v1").replace(/\/$/, "");
+const API = (
+  import.meta.env?.VITE_API_BASE ||
+  (typeof process !== "undefined" ? process.env?.VITE_API_BASE : undefined) ||
+  "http://localhost:8080/api/v1"
+).replace(/\/$/, "");
+const NGROK_HEADERS = /ngrok/i.test(API) ? { "ngrok-skip-browser-warning": "true" } : {};
 const SESSION_KEY = "tthu3d_session";
 
 export class ApiError extends Error {
@@ -11,7 +15,6 @@ export class ApiError extends Error {
   }
 }
 
-// ── Session (token lưu localStorage) ─────────────────────────────────
 function readSession() {
   try {
     const s = JSON.parse(localStorage.getItem(SESSION_KEY));
@@ -21,7 +24,7 @@ function readSession() {
   }
 }
 
-let session = readSession(); // { token, username, role } | null
+let session = readSession();
 const listeners = new Set();
 
 export function getSession() {
@@ -48,9 +51,8 @@ export function useSession() {
   return useSyncExternalStore(subscribe, getSession, getSession);
 }
 
-// ── api() ────────────────────────────────────────────────────────────
 export async function api(path, { method = "GET", body, auth = true, timeout = 8000 } = {}) {
-  const headers = {};
+  const headers = { ...NGROK_HEADERS };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth && session) headers.Authorization = "Bearer " + session.token;
 
@@ -77,14 +79,12 @@ export async function api(path, { method = "GET", body, auth = true, timeout = 8
     /* body rỗng hoặc không phải JSON */
   }
   if (!res.ok) {
-    // Token hết hạn / bị từ chối → bỏ phiên để UI quay về màn đăng nhập
     if (res.status === 401 && auth && session) setSession(null);
     throw new ApiError(res.status, (json && json.message) || "Có lỗi xảy ra (" + res.status + ").");
   }
   return json ? json.data : null;
 }
 
-// ── Lựa chọn của AI + danh sách mục đích thư (cache) ─────────────────
 let optionsPromise = null;
 export function fetchOptions() {
   if (!optionsPromise) {
@@ -96,7 +96,6 @@ export function fetchOptions() {
   return optionsPromise;
 }
 
-// ── Thư từ "không trung" cho lồng đèn ────────────────────────────────
 let skyQueue = [];
 
 /** Lấy 1 thư kế tiếp; hết hàng đợi thì xin 10 thư mới. null nếu server tắt/trống. */
@@ -111,8 +110,7 @@ export async function drawSkyLetter() {
   return skyQueue.shift() || null;
 }
 
-// ── Giọng đọc (Azure qua backend) ────────────────────────────────────
-let speechUnavailable = false; // backend chưa bật giọng → khỏi hỏi lại trong phiên này
+let speechUnavailable = false;
 
 /** MP3 của văn bản (Blob), hoặc null nếu backend chưa bật / lỗi → gọi nơi dùng giọng trình duyệt. */
 export async function fetchSpeech(text) {
@@ -122,7 +120,7 @@ export async function fetchSpeech(text) {
   try {
     const res = await fetch(API + "/companion/speak", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...NGROK_HEADERS },
       body: JSON.stringify({ text }),
       signal: ctrl.signal,
     });

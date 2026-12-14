@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, fetchOptions, fetchSpeech } from "../api/client.js";
 import "./CompanionPanel.css";
 
-// Hộp thoại của AI "Chú Cuội". Menu/tâm trạng lấy từ GET /companion/options.
+// Hộp thoại của AI "Ông già Noel". Menu/tâm trạng lấy từ GET /companion/options.
 // Nội dung thư và lời AI là văn bản của người khác → luôn render dạng text React.
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -27,7 +27,7 @@ function pickVoice() {
     (/natural|online/i.test(v.name) ? 4 : 0) + (/hoai\s?my|female|nữ/i.test(v.name) ? 3 : 0) - (/nam\s?minh|male\b/i.test(v.name) ? 2 : 0);
   return [...vi].sort((x, y) => score(y) - score(x))[0];
 }
-const FALLBACK = { name: "Chú Cuội", menu: [], moods: [] };
+const FALLBACK = { name: "Ông già Noel", menu: [], moods: [] };
 
 export default function CompanionPanel({ open, onClose, onOpenMailbox }) {
   const [options, setOptions] = useState(null);
@@ -51,7 +51,7 @@ export default function CompanionPanel({ open, onClose, onOpenMailbox }) {
   };
   const say = (text) => setLog((l) => [...l, { who: "npc", text }]);
   const me = (text) => setLog((l) => [...l, { who: "me", text }]);
-  const name = options?.name || "Chú Cuội";
+  const name = options?.name || "Ông già Noel";
 
   const stopSpeaking = useCallback(() => {
     speechToken.current++;
@@ -167,7 +167,7 @@ export default function CompanionPanel({ open, onClose, onOpenMailbox }) {
         optionsRef.current = o;
         setOptions(o);
         go("offline");
-        say("Chú Cuội đang ngủ gật, chưa nghe được bạn (" + err.message + ")");
+        say("Ông già Noel đang ngủ gật, chưa nghe được bạn (" + err.message + ")");
       });
     return () => {
       cancelled = true;
@@ -339,7 +339,7 @@ export default function CompanionPanel({ open, onClose, onOpenMailbox }) {
       case "reading":
         return [btn(<><i className="fas fa-stop" /> Dừng đọc</>, stopReading)];
       case "done":
-        return [btn("Nghe thêm thư khác", moreLetters, "primary"), btn("Đổi tâm trạng", goMood), btn("Cảm ơn Chú Cuội", close)];
+        return [btn("Nghe thêm thư khác", moreLetters, "primary"), btn("Đổi tâm trạng", goMood), btn("Cảm ơn bạn", close)];
       case "nothing":
         return [btn("Mở hòm thư để viết", () => { close(); onOpenMailbox(); }, "primary"), btn("Đóng", close)];
       case "offline":

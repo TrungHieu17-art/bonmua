@@ -1,12 +1,12 @@
 :root {
-  --ink: #05030f;
-  --night: #0a0618;
-  --night-2: #150c28;
-  --gold: #ffd76b;
-  --gold-soft: rgba(255, 215, 90, 0.45);
-  --blossom: #ff9ebb;
-  --blossom-soft: rgba(255, 158, 187, 0.4);
-  --ivory: #f4ecff;
+  --ink: #0b0e26;
+  --night: #10143a;
+  --night-2: #1a1f4d;
+  --gold: #ffd98a;
+  --gold-soft: rgba(255, 217, 138, 0.45);
+  --blossom: #ff8f8f;
+  --blossom-soft: rgba(255, 143, 143, 0.35);
+  --ivory: #f4f1ff;
   --font-display: "Dancing Script", cursive;
   --font-accent: "Cormorant Garamond", serif;
   --font-body: "Quicksand", sans-serif;

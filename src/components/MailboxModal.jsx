@@ -6,12 +6,11 @@ const MAX_LEN = 500;
 const STATUS_LABEL = { DRAFT: "Nháp", SENT: "Đã gửi", HIDDEN: "Bị ẩn" };
 const ROLE_LABEL = { USER: "Thành viên", MODERATOR: "Kiểm duyệt", ADMIN: "Quản trị" };
 const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString("vi-VN") : "");
-const FLIGHT_MS = 4600; // khớp tổng thời gian hoạt ảnh trong MailboxModal.css
-const SPARKS = [["-34px", "2.6s"], ["30px", "2.9s"], ["-12px", "3.1s"], ["14px", "3.3s"], ["-40px", "3.5s"], ["38px", "3.7s"]];
+const FLIGHT_MS = 2100; // khớp tổng thời gian hoạt ảnh trong MailboxModal.css
 const EMPTY = { mine: [], mod: [], adminLetters: [], adminUsers: [] };
 
 // Mọi nội dung người dùng được render bằng text của React — không dùng dangerouslySetInnerHTML.
-export default function MailboxModal({ open, onClose }) {
+export default function MailboxModal({ open, onClose, onLetterSent }) {
   const session = useSession();
   const [options, setOptions] = useState(null);
   const [view, setView] = useState("box");
@@ -25,8 +24,7 @@ export default function MailboxModal({ open, onClose }) {
   const [editingId, setEditingId] = useState(null);
   const [hideReason, setHideReason] = useState({});
   const [flight, setFlight] = useState(null); // { text } khi đang chạy hoạt ảnh gửi thư
-  const [unfold, setUnfold] = useState(false);
-  const [cred, setCred] = useState({ username: "", password: "" });
+    const [cred, setCred] = useState({ username: "", password: "" });
 
   const run = useCallback(async (action, okText) => {
     setFlash(null);
@@ -122,7 +120,7 @@ export default function MailboxModal({ open, onClose }) {
     );
   }
 
-  /** Gửi thư: panel gập thành thư → vào lồng đèn → bay lên. Chỉ chạy hoạt ảnh khi server đã nhận thư. */
+  /** Gửi thư: panel gập thành phong bì → đóng hòm thư → phong thư 3D bay lên ngôi sao. Chỉ chạy khi server đã nhận thư. */
   function sendWithFlight(letter) {
     run(async () => {
       await api("/letters/" + letter.id + "/send", { method: "POST" });
@@ -130,11 +128,10 @@ export default function MailboxModal({ open, onClose }) {
         setFlight({ text: letter.content });
         await new Promise((r) => setTimeout(r, FLIGHT_MS));
         setFlight(null);
-        setUnfold(true);
-        setTimeout(() => setUnfold(false), 600);
       }
+      onLetterSent?.();
       await loadMine();
-    }, "Thư đã bay lên không trung ✨");
+    }, "Thư đã bay lên ngôi sao ✨");
   }
 
   const ask = (text, yesLabel, onYes) => setConfirm({ text, yesLabel, onYes });
@@ -143,8 +140,8 @@ export default function MailboxModal({ open, onClose }) {
     const isLogin = authMode === "login";
     return (
       <div className="mb-body">
-        <h3>Hòm thư Trung Thu</h3>
-        <p className="mb-note">Đăng nhập để viết thư gửi lên không trung. Chưa đăng nhập vẫn chạm lồng đèn để đọc thư của người lạ.</p>
+        <h3>Hòm thư của trạm</h3>
+        <p className="mb-note">Đăng nhập để viết thư gửi lên không trung. Chưa đăng nhập vẫn chạm phong thư đang bay để đọc thư của người lạ.</p>
         <div className="mb-tabs">
           <button type="button" className={"mb-tab" + (isLogin ? " active" : "")} onClick={() => { setAuthMode("login"); setFlash(null); }}>Đăng nhập</button>
           <button type="button" className={"mb-tab" + (!isLogin ? " active" : "")} onClick={() => { setAuthMode("register"); setFlash(null); }}>Đăng ký</button>
@@ -196,7 +193,7 @@ export default function MailboxModal({ open, onClose }) {
               {l.status === "HIDDEN" && l.moderationNote && <p className="mb-reason">{"Lý do ẩn: " + l.moderationNote}</p>}
               <div className="mb-row">
                 {l.status === "DRAFT" && (
-                  <button type="button" className="mb-btn primary small" onClick={() => ask("Thư sẽ bay lên không trung và người lạ có thể đọc nó (ẩn danh). Gửi đi?", "Gửi lên không trung", () => sendWithFlight(l))}>
+                  <button type="button" className="mb-btn primary small" onClick={() => ask("Thư sẽ bay lên ngôi sao trên đỉnh cây thông và người lạ có thể đọc nó (ẩn danh). Gửi đi?", "Gửi lên ngôi sao", () => sendWithFlight(l))}>
                     <i className="fas fa-paper-plane" /> Gửi
                   </button>
                 )}
@@ -315,7 +312,7 @@ export default function MailboxModal({ open, onClose }) {
 
   return (
     <div className={"wish-modal mb-modal" + (open ? " active" : "")} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={"wish-card mb-card" + (flight ? " folding" : "") + (unfold ? " unfold" : "")}>
+      <div className={"wish-card mb-card" + (flight ? " folding" : "")}>
         <button className="close-btn" type="button" aria-label="Đóng" onClick={onClose}><i className="fas fa-times" /></button>
         {session ? renderApp() : renderAuth()}
       </div>
@@ -325,14 +322,6 @@ export default function MailboxModal({ open, onClose }) {
             <div className="fly-paper"><span>{flight.text}</span></div>
             <div className="fly-flap" />
           </div>
-          <div className="fly-rise">
-            <div className="fly-sway">
-              <div className="fly-lantern">
-                <span className="loop" /><span className="cap top" /><span className="body" /><span className="cap bottom" /><span className="tassel" />
-              </div>
-            </div>
-          </div>
-          {SPARKS.map(([x, d]) => <span key={x} className="fly-spark" style={{ "--x": x, "--d": d }} />)}
         </div>
       )}
     </div>

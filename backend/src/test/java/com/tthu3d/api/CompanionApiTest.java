@@ -7,14 +7,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import org.junit.jupiter.api.Test;
 
-/** Chú Cuội qua HTTP thật. Profile test không có API key nên AI chạy chế độ dự phòng (không gọi Claude). */
+/** Ông già Noel qua HTTP thật. Profile test không có API key nên AI chạy chế độ dự phòng (không gọi Claude). */
 class CompanionApiTest extends ApiTestBase {
 
     @Test
     void options_arePublic_andFirstMenuItemIsReadingLetters() throws Exception {
         getAs(null, "/companion/options")
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.name").value("Chú Cuội"))
+                .andExpect(jsonPath("$.data.name").value("Ông già Noel"))
                 .andExpect(jsonPath("$.data.menu[0].id").value("read_letters"))
                 .andExpect(jsonPath("$.data.moodQuestion").value("Hôm nay bạn thế nào?"))
                 .andExpect(jsonPath("$.data.moods.length()").value(5))

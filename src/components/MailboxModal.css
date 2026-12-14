@@ -7,12 +7,12 @@
   overflow-x: hidden;
   touch-action: pan-y;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 215, 0, 0.4) transparent;
+  scrollbar-color: rgba(255, 217, 138, 0.4) transparent;
   user-select: text;
 }
 .mb-card::before, .mb-card::after { display: none; }
 .mb-card::-webkit-scrollbar { display: block; width: 6px; }
-.mb-card::-webkit-scrollbar-thumb { background: rgba(255, 215, 0, 0.4); border-radius: 3px; }
+.mb-card::-webkit-scrollbar-thumb { background: rgba(255, 217, 138, 0.4); border-radius: 3px; }
 
 /* Tắt hiệu ứng "reveal" của h3/p để re-render không bị nháy */
 .wish-card.mb-card h3,
@@ -21,26 +21,26 @@
   animation: none;
 }
 .mb-card h3 { text-align: center; margin-bottom: 10px; }
-.mb-card h4 { color: #ffb3c7; font-size: 14px; letter-spacing: 1px; margin: 18px 0 8px; }
+.mb-card h4 { color: #ffb3b3; font-size: 14px; letter-spacing: 1px; margin: 18px 0 8px; }
 .mb-body { padding-top: 4px; }
 .wish-card.mb-card .mb-note { font-style: normal; font-size: 13px; color: #cdbfe6; margin: 8px 0; }
 
 .mb-user { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 14px; color: #f0e6ff; margin-bottom: 10px; }
-.mb-link { background: none; border: none; color: #ff9ebb; font: inherit; cursor: pointer; text-decoration: underline; }
+.mb-link { background: none; border: none; color: #ff9a9a; font: inherit; cursor: pointer; text-decoration: underline; }
 
 .mb-tabs { display: flex; gap: 6px; margin: 10px 0 14px; }
 .mb-tab {
   flex: 1; padding: 8px 6px; font: inherit; font-size: 13px; color: #e8dcff; cursor: pointer;
-  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 217, 138, 0.2); border-radius: 10px;
 }
-.mb-tab.active { background: rgba(255, 215, 0, 0.18); color: #ffe9b3; border-color: rgba(255, 215, 0, 0.55); }
+.mb-tab.active { background: rgba(255, 217, 138, 0.18); color: #ffe9b3; border-color: rgba(255, 217, 138, 0.55); }
 
 .mb-form { display: flex; flex-direction: column; gap: 10px; }
 .mb-form input, .mb-input, .mb-textarea {
   width: 100%; padding: 10px 12px; font: inherit; font-size: 14px; color: #fff; user-select: text;
-  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 10px; outline: none;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 217, 138, 0.3); border-radius: 10px; outline: none;
 }
-.mb-form input:focus, .mb-input:focus, .mb-textarea:focus { border-color: #ffd700; box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2); }
+.mb-form input:focus, .mb-input:focus, .mb-textarea:focus { border-color: #ffd98a; box-shadow: 0 0 0 2px rgba(255, 217, 138, 0.2); }
 .mb-input option { color: #111; }
 .mb-textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
 
@@ -50,15 +50,15 @@
 
 .mb-btn {
   font: inherit; font-size: 14px; color: #ffe9b3; padding: 9px 16px; cursor: pointer; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 215, 0, 0.4);
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 217, 138, 0.4);
 }
 .mb-btn:disabled { opacity: 0.5; cursor: wait; }
-.mb-btn.primary { background: rgba(255, 215, 0, 0.22); border-color: #ffd700; color: #fff3c9; }
+.mb-btn.primary { background: rgba(255, 217, 138, 0.22); border-color: #ffd98a; color: #fff3c9; }
 .mb-btn.danger { border-color: rgba(255, 110, 130, 0.7); color: #ffb3c0; }
 .mb-btn.small { padding: 6px 12px; font-size: 13px; }
 
 .mb-list { display: flex; flex-direction: column; gap: 10px; }
-.mb-item { padding: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 215, 0, 0.18); border-radius: 12px; }
+.mb-item { padding: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 217, 138, 0.18); border-radius: 12px; }
 .mb-item.compact { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .mb-item.compact .mb-input { width: auto; padding: 6px 8px; }
 .mb-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
@@ -70,21 +70,21 @@
 .mb-chip.draft { color: #cdbfe6; }
 .mb-chip.sent { color: #9ff0c0; border-color: rgba(120, 230, 170, 0.5); }
 .mb-chip.hidden { color: #ffb3c0; border-color: rgba(255, 110, 130, 0.6); }
-.mb-chip.role { color: #ffe9b3; border-color: rgba(255, 215, 0, 0.5); }
-.mb-chip.purpose { margin-left: 6px; color: #ffd0de; border-color: rgba(255, 158, 187, 0.55); }
+.mb-chip.role { color: #ffe9b3; border-color: rgba(255, 217, 138, 0.5); }
+.mb-chip.purpose { margin-left: 6px; color: #ffd0de; border-color: rgba(255, 154, 154, 0.55); }
 
 .mb-flash { font-size: 13px; padding: 8px 12px; border-radius: 10px; margin: 8px 0; }
 .mb-flash.error { background: rgba(255, 90, 110, 0.18); color: #ffc2cb; border: 1px solid rgba(255, 110, 130, 0.5); }
 .mb-flash.ok { background: rgba(120, 230, 170, 0.15); color: #b8f5d2; border: 1px solid rgba(120, 230, 170, 0.45); }
 
-.mb-confirm { padding: 12px; margin: 10px 0; background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 12px; }
+.mb-confirm { padding: 12px; margin: 10px 0; background: rgba(255, 217, 138, 0.1); border: 1px solid rgba(255, 217, 138, 0.5); border-radius: 12px; }
 .wish-card .mb-confirm p { font-style: normal; font-size: 14px; margin-bottom: 10px; }
 
 .mb-purpose-box { margin-bottom: 10px; }
 .mb-purpose-box label { display: block; font-size: 13px; color: #ffe9b3; margin-bottom: 6px; }
 
-/* ── HOẠT ẢNH GỬI THƯ: panel gập thành thư → thư vào lồng đèn → lồng đèn bay lên ───────────── */
-/* Tổng thời gian khớp FLIGHT_MS (4600ms) trong MailboxModal.jsx */
+/* ── HOẠT ẢNH GỬI THƯ: panel gập thành phong bì, rồi biến mất để phong thư 3D bay lên ngôi sao ── */
+/* Tổng thời gian khớp FLIGHT_MS (2100ms) trong MailboxModal.jsx */
 .wish-card.mb-card.folding {
   pointer-events: none;
   animation: mbFold 0.8s cubic-bezier(0.55, 0, 0.7, 0.4) forwards;
@@ -103,27 +103,25 @@
 .mb-fly { position: fixed; inset: 0; z-index: 130; pointer-events: none; overflow: hidden; }
 .mb-fly > * { position: absolute; inset: 0; margin: auto; }
 
-/* Phong bì */
 .fly-env {
   width: 168px; height: 112px; opacity: 0;
   background: linear-gradient(160deg, #fff4dc, #f3d9a4);
-  border: 1px solid rgba(255, 215, 0, 0.7); border-radius: 6px;
-  box-shadow: 0 0 40px rgba(255, 200, 110, 0.55), 0 10px 30px rgba(0, 0, 0, 0.5);
-  animation: flyEnvIn 0.4s ease-out 0.55s forwards, flyEnvOut 0.5s ease-in 2.05s forwards;
+  border: 1px solid rgba(255, 217, 138, 0.7); border-radius: 6px;
+  box-shadow: 0 0 40px rgba(255, 200, 150, 0.55), 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: flyEnvIn 0.4s ease-out 0.45s forwards, flyEnvOut 0.4s ease-in 1.7s forwards;
 }
 @keyframes flyEnvIn  { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
-@keyframes flyEnvOut { from { opacity: 1; transform: scale(1); }   to { opacity: 0; transform: scale(0.25) translateY(-10px); } }
+@keyframes flyEnvOut { from { opacity: 1; transform: scale(1) translateY(0); } to { opacity: 0; transform: scale(0.45) translateY(-30px); } }
 
 .fly-paper {
   position: absolute; left: 12px; right: 12px; top: 8px; height: 86px; padding: 8px 10px; overflow: hidden;
   background: #fffdf6; border-radius: 3px; color: #6b4a2a; font-size: 9px; line-height: 1.35;
   font-family: var(--font-accent); font-style: italic; text-align: left; overflow-wrap: anywhere;
-  transform: translateY(-46px); animation: flyPaperIn 0.65s ease-out 0.8s forwards;
+  transform: translateY(-46px); animation: flyPaperIn 0.65s ease-out 0.65s forwards;
 }
 .fly-paper span { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 @keyframes flyPaperIn { to { transform: translateY(14px); } }
 
-/* Thân trước phong bì + nắp gập */
 .fly-env::before {
   content: ""; position: absolute; inset: 0; border-radius: 6px;
   background: linear-gradient(200deg, #f7e1b0, #eac98a);
@@ -132,45 +130,9 @@
 .fly-flap {
   position: absolute; left: 0; right: 0; top: 0; height: 62%; transform-origin: top center;
   background: linear-gradient(180deg, #f1d598, #e5bf7d); clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform: rotateX(180deg); animation: flyFlap 0.45s ease-in-out 1.5s forwards;
+  transform: rotateX(180deg); animation: flyFlap 0.45s ease-in-out 1.15s forwards;
 }
 @keyframes flyFlap { to { transform: rotateX(0deg); } }
-
-/* Lồng đèn */
-.fly-rise { width: 96px; height: 150px; animation: flyRise 1.7s cubic-bezier(0.45, 0.05, 0.9, 0.6) 2.9s forwards; }
-.fly-sway { width: 100%; height: 100%; transform-origin: top center; animation: flySway 1.8s ease-in-out infinite alternate; }
-.fly-lantern {
-  position: relative; width: 100%; height: 100%; opacity: 0; transform: scale(0.1);
-  animation: flyLanternIn 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 2.2s forwards, flyGlow 0.9s ease-in-out 2.9s infinite alternate;
-  filter: drop-shadow(0 0 22px rgba(255, 170, 60, 0.9));
-}
-.fly-lantern .body {
-  position: absolute; left: 6px; right: 6px; top: 18px; bottom: 30px; border-radius: 46% / 40%;
-  background: radial-gradient(ellipse at 50% 40%, #ffd37a 0%, #ff8a3d 55%, #d9482b 100%);
-  box-shadow: inset 0 0 24px rgba(255, 244, 190, 0.8);
-}
-.fly-lantern .body::before, .fly-lantern .body::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(160, 50, 20, 0.45);
-}
-.fly-lantern .body::before { left: 33%; } .fly-lantern .body::after { right: 33%; }
-.fly-lantern .cap { position: absolute; left: 22px; right: 22px; height: 12px; border-radius: 4px; background: linear-gradient(#f6c453, #b8860b); }
-.fly-lantern .cap.top { top: 8px; } .fly-lantern .cap.bottom { bottom: 22px; }
-.fly-lantern .tassel { position: absolute; left: 50%; bottom: 0; width: 3px; height: 24px; margin-left: -1.5px; background: #ffd76b; border-radius: 2px; }
-.fly-lantern .tassel::after { content: ""; position: absolute; left: -4px; bottom: -6px; width: 11px; height: 11px; border-radius: 50%; background: #ff8a3d; }
-.fly-lantern .loop { position: absolute; left: 50%; top: 0; width: 2px; height: 10px; margin-left: -1px; background: #ffd76b; }
-
-@keyframes flyLanternIn { from { opacity: 0; transform: scale(0.1); } to { opacity: 1; transform: scale(1); } }
-@keyframes flyGlow { from { filter: drop-shadow(0 0 14px rgba(255, 170, 60, 0.7)); } to { filter: drop-shadow(0 0 34px rgba(255, 210, 110, 1)); } }
-@keyframes flySway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
-@keyframes flyRise { 0% { transform: translateY(0) scale(1); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-115vh) scale(0.7); opacity: 0; } }
-
-/* Đốm sáng bay theo lồng đèn */
-.fly-spark {
-  position: absolute; left: calc(50% + var(--x)); top: 50%; width: 5px; height: 5px; border-radius: 50%; inset: auto;
-  background: #ffe9a8; box-shadow: 0 0 8px 2px rgba(255, 220, 120, 0.9); opacity: 0;
-  animation: flySpark 1.5s ease-out var(--d) forwards;
-}
-@keyframes flySpark { 0% { opacity: 0; transform: translateY(20px) scale(0.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px) scale(1.2); } }
 
 @media (prefers-reduced-motion: reduce) {
   .wish-card.mb-card.folding, .wish-card.mb-card.unfold { animation: none; }

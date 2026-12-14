@@ -2,7 +2,7 @@ package com.tthu3d.model;
 
 /**
  * Mục đích của một bức thư: "bạn muốn thư gửi cho người cần nó để làm gì?".
- * Đây là NGUỒN DUY NHẤT cho cả ô chọn khi viết thư lẫn các lựa chọn tâm trạng của AI Chú Cuội
+ * Đây là NGUỒN DUY NHẤT cho cả ô chọn khi viết thư lẫn các lựa chọn tâm trạng của AI Ông già Noel
  * (xem CompanionService.options()): người đang buồn → AI đọc thư mục COMFORT, v.v.
  */
 public enum LetterPurpose {
@@ -19,7 +19,7 @@ public enum LetterPurpose {
 
     COMPANY("Bầu bạn", "Trò chuyện cùng ai đó đang cô đơn",
             "Mình thấy cô đơn",
-            "Bạn không một mình đâu. Dưới ánh trăng này có nhiều người cũng đang thức như bạn đấy.",
+            "Bạn không một mình đâu. Giữa trời đông lạnh này vẫn có nhiều người cũng đang thức như bạn đấy.",
             "co don,mot minh,khong ai,trong rong,lac long,xa nha,nho nha"),
 
     CELEBRATE("Chia vui", "Mừng cùng ai đó đang hạnh phúc",

@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** AI Chú Cuội. Công khai (chưa đăng nhập vẫn nghe được), nhưng giới hạn tần suất theo IP để bảo vệ API key. */
+/** AI Ông già Noel. Công khai (chưa đăng nhập vẫn nghe được), nhưng giới hạn tần suất theo IP để bảo vệ API key. */
 @RestController
 @RequestMapping("/companion")
 public class CompanionController {
@@ -48,7 +48,7 @@ public class CompanionController {
                                                    HttpServletRequest http) {
         // Lưu ý: dùng IP trực tiếp. Khi deploy sau reverse proxy cần cấu hình forward-headers để lấy đúng IP người dùng.
         if (!rateLimiter.tryAcquire(http.getRemoteAddr())) {
-            throw ApiException.tooManyRequests("Bạn hỏi nhanh quá, Chú Cuội cần nghỉ một chút. Thử lại sau vài phút nhé.");
+            throw ApiException.tooManyRequests("Bạn hỏi nhanh quá, Ông già Noel cần nghỉ một chút. Thử lại sau vài phút nhé.");
         }
         return ApiResponse.ok("OK", companionService.readLetters(me == null ? null : me.id(), request.purpose(), request.mood()));
     }
@@ -60,7 +60,7 @@ public class CompanionController {
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Chưa bật giọng đọc trên máy chủ.");
         }
         if (!speechService.tryAcquire(http.getRemoteAddr())) {
-            throw ApiException.tooManyRequests("Bạn nghe nhiều quá, Chú Cuội cần nghỉ giọng một chút. Thử lại sau vài phút nhé.");
+            throw ApiException.tooManyRequests("Bạn nghe nhiều quá, Ông già Noel cần nghỉ giọng một chút. Thử lại sau vài phút nhé.");
         }
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("audio/mpeg"))
